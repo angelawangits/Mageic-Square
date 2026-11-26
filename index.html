@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f1e7">
+  <title>魔方陣</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>魔方陣</h1>
+    <button type="button" class="btn ghost" id="rules-btn">遊戲規則</button>
+  </header>
+
+  <main class="layout">
+    <section class="controls" aria-label="遊戲設定">
+      <div class="field">
+        <span class="label">盤面大小</span>
+        <div class="segmented" role="radiogroup" id="size-group"></div>
+      </div>
+      <div class="field">
+        <span class="label">難度</span>
+        <div class="segmented" role="radiogroup" id="level-group">
+          <button type="button" role="radio" data-level="easy">簡單</button>
+          <button type="button" role="radio" data-level="normal">普通</button>
+          <button type="button" role="radio" data-level="hard">困難</button>
+        </div>
+      </div>
+      <button type="button" class="btn primary" id="new-btn">開新遊戲</button>
+    </section>
+
+    <section class="play" aria-label="遊戲區">
+      <div class="stats">
+        <div>時間 <strong id="timer">00:00</strong></div>
+        <div>提示 <strong id="hint-count">0</strong></div>
+      </div>
+
+      <div class="board-wrap">
+        <div class="board" id="board" role="grid" aria-label="魔方陣盤面"></div>
+      </div>
+
+      <div class="diagonals">
+        <span class="sum-chip" id="diag-sum">↘ 對角線 0</span>
+        <span class="sum-chip" id="anti-sum">↙ 對角線 0</span>
+      </div>
+
+      <p class="message" id="message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="pad-area" id="pad-area" aria-label="數字面板">
+      <div class="digit-display" id="digit-display" aria-live="polite"></div>
+      <div class="pad" id="pad"></div>
+      <div class="remaining" id="remaining">
+        <p class="remaining-title" id="remaining-summary">還沒用過的數字</p>
+        <div class="remaining-list" id="remaining-list"></div>
+      </div>
+      <div class="pad-actions">
+        <button type="button" class="btn" id="erase-btn">清除</button>
+        <button type="button" class="btn" id="hint-btn">提示</button>
+        <button type="button" class="btn" id="reset-btn">重來</button>
+      </div>
+      <p class="kbd-tip">電腦版：點選格子後可直接用鍵盤輸入數字（兩位數請連續輸入，例如 1 → 2 = 12；只想填 1 就按 Enter），方向鍵移動、Backspace 清除。</p>
+    </section>
+  </main>
+
+  <dialog id="rules-dialog" class="dialog">
+    <h2>遊戲規則</h2>
+    <ol>
+      <li>在 n × n 的方格中填入 <strong>1 到 n²</strong> 的數字，每個數字<strong>只能使用一次</strong>。</li>
+      <li>每一<strong>橫列</strong>、每一<strong>直行</strong>，以及兩條<strong>對角線</strong>上的數字總和，都必須<strong>相同</strong>。這個總和是多少，要靠你自己推理出來！</li>
+      <li><span class="given-text">灰底</span>的格子是題目給的數字，<span class="hint-text">藍底</span>的格子是提示給的答案，兩者都不能修改。</li>
+      <li>題目不會直接給滿任何一整列、一整行或對角線。</li>
+      <li>難度越高，一開始給的數字越少。</li>
+    </ol>
+    <h3>操作方式</h3>
+    <ul>
+      <li>點選空白格子，再點下方數字面板輸入。</li>
+      <li>6 × 6 以上改用 0～9 數字鍵：兩位數依序按兩個數字（例如 1、2 = 12）；只想填一位數時按「完成」。數字鍵下方會列出「還沒用過的數字」，點一下也能直接填入；按下第一位數時，還能接的數字會亮起來。</li>
+      <li>電腦版也可以直接按鍵盤數字；方向鍵移動、Backspace / Delete 清除。</li>
+      <li>格子右側與下方會即時顯示每列、每行目前的總和，對角線總和顯示在盤面下方。</li>
+      <li>填了重複的數字時，你填的格子會變成<span class="dup-text">紅底</span>；若跟題目或提示格重複，題目格會保留原底色並加上紅框紅字。</li>
+      <li>卡關時可以按「提示」，會直接填入一格正確答案。</li>
+    </ul>
+    <form method="dialog"><button class="btn primary" type="submit">開始玩！</button></form>
+  </dialog>
+
+  <dialog id="win-dialog" class="dialog win">
+    <h2>🎉 恭喜完成！</h2>
+    <p id="win-detail"></p>
+    <form method="dialog" class="dialog-actions">
+      <button class="btn" type="submit" value="close">看看盤面</button>
+      <button class="btn primary" type="submit" value="new">再玩一局</button>
+    </form>
+  </dialog>
+
+  <script src="magic.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
